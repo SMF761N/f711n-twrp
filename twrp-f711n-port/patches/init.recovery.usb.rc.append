@@ -1,0 +1,13 @@
+
+# F711N port: release Samsung usb_notify restriction (no framework in recovery)
+on early-init
+    write /sys/module/usb_notify_layer/parameters/usb_restrict 0
+
+on init
+    write /sys/module/usb_notify_layer/parameters/usb_restrict 0
+    write /sys/class/usb_notify/usb_control/usb_sl 1
+    write /sys/class/usb_notify/usb_control/usb_data_enabled 1
+
+on property:sys.usb.config=*
+    write /sys/class/usb_notify/usb_control/usb_sl 1
+    write /sys/class/usb_notify/usb_control/usb_data_enabled 1
